@@ -21,7 +21,7 @@ h1{font-family:'Alfa Slab One',serif;font-weight:400;margin:8px 0 0;font-size:cl
 .chip{display:inline-block;margin:18px 0 12px -8px;background:var(--gold);color:var(--deep);font-weight:800;font-size:22px;padding:2px 18px;border-radius:0 20px 20px 0}
 label.f{display:block;font-weight:700;font-size:16px;margin:12px 0 4px}
 label.f i{color:#d4121f;font-style:normal}
-input[type=text],input[type=tel],input[type=date],textarea{width:100%;font:600 17px 'Baloo 2',sans-serif;color:var(--navy);padding:10px 12px;border:2px solid #cfc3d8;border-radius:12px;background:#fff}
+input[type=text],input[type=tel],input[type=date],select,textarea{width:100%;font:600 17px 'Baloo 2',sans-serif;color:var(--navy);padding:10px 12px;border:2px solid #cfc3d8;border-radius:12px;background:#fff}
 input:focus,textarea:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 3px #f9c0dc}
 .ro{background:#efe8dc!important}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
@@ -63,10 +63,8 @@ footer{text-align:center;color:#ffe9a8;font-weight:700;margin-top:18px}
 <form id="f" class="card" novalidate>
 <div class="chip">👤 Customer Details</div>
 <div class="two">
-<div><label class="f">Member Number</label><input type="text" name="member" placeholder="If you have one"></div>
 <div><label class="f">Customer Name <i>*</i></label><input type="text" name="name" required placeholder="Full name"></div>
 <div><label class="f">Mobile Number <i>*</i></label><input type="tel" name="mobile" required pattern="[0-9]{10}" maxlength="10" inputmode="numeric" placeholder="10 digits"></div>
-<div><label class="f">WhatsApp Number</label><input type="tel" name="whatsapp" pattern="[0-9]{10}" maxlength="10" inputmode="numeric" placeholder="Blank if same"></div>
 </div>
 <label class="f">Address <i>*</i></label><textarea name="address" rows="3" required placeholder="Door no, street, area, pincode"></textarea>
 
@@ -79,7 +77,7 @@ footer{text-align:center;color:#ffe9a8;font-weight:700;margin-top:18px}
 <label class="opt"><input type="radio" name="plan" value="2000"><span class="plan"><b>₹2,000</b><small>per month</small></span></label>
 </div>
 <div class="two">
-<div><label class="f">Scheme Start Date <i>*</i></label><input type="date" name="startDate" required></div>
+<div><label class="f">Monthly Payment Date <i>*</i></label><select name="payDay" required><option value="" disabled selected>Select 1 to 10</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></div>
 <div><label class="f">Duration</label><input type="text" name="duration" value="9 Months" readonly class="ro"></div>
 </div>
 <div class="sum">
@@ -92,28 +90,24 @@ footer{text-align:center;color:#ffe9a8;font-weight:700;margin-top:18px}
 <div class="chip">💳 Payment Details</div>
 <label class="f">Payment Mode <i>*</i></label>
 <div class="pills">
-<label class="opt"><input type="radio" name="mode" value="Google Pay" required><span class="pill">Google Pay</span></label>
-<label class="opt"><input type="radio" name="mode" value="PhonePe"><span class="pill">PhonePe</span></label>
-<label class="opt"><input type="radio" name="mode" value="Paytm"><span class="pill">Paytm</span></label>
-<label class="opt"><input type="radio" name="mode" value="Bank Transfer"><span class="pill">Bank Transfer</span></label>
+<label class="opt"><input type="radio" name="mode" value="UPI" required><span class="pill">UPI</span></label>
+<label class="opt"><input type="radio" name="mode" value="NEFT"><span class="pill">NEFT</span></label>
 <label class="opt"><input type="radio" name="mode" value="Cash"><span class="pill">Cash</span></label>
 </div>
 <div class="two">
-<div><label class="f">Payment Date <i>*</i></label><input type="date" name="payDate" required></div>
-<div><label class="f">Transaction / UPI Ref No. <i>*</i></label><input type="text" name="txn" required placeholder="Transaction ID"></div>
+<div><label class="f">Transaction / UPI Ref No.</label><input type="text" name="txn" placeholder="Optional"></div>
 </div>
 
 <label class="agree"><input type="checkbox" name="agree" value="Yes" required><span>I confirm the details above are correct and I agree to the terms and conditions of the Sai Yukta Crackers Savings Scheme.</span></label>
 <button type="submit" id="go">Submit Registration ➜</button>
-<div class="msg ok" id="ok">✅ Registration received! We will confirm on WhatsApp shortly.</div>
 <div class="msg err" id="er"></div>
 </form>
 <footer>Safety · Quality · Tradition<br>WhatsApp: 9677962971 · Happy Diwali! 🪔</footer>
 </div>
 
 <script>
-//
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyipIdVZLhnwTYzzdIXFj10tSDQaI5vumVkGMTMefQ6EF314tOUCuJ52vHR3q_SaO27/exec";
+// PASTE the Apps Script Web App URL below (ends with /exec)
+const SCRIPT_URL = "PASTE_YOUR_WEB_APP_URL_HERE";
 const f = document.getElementById('f'), $ = id => document.getElementById(id);
 const inr = n => "₹" + n.toLocaleString('en-IN');
 function calc(){
@@ -128,7 +122,7 @@ function calc(){
 f.querySelectorAll('[name=plan]').forEach(r => r.addEventListener('change', calc));
 f.addEventListener('submit', e => {
   e.preventDefault();
-  ['ok','er'].forEach(i => $(i).style.display = 'none');
+  $('er').style.display = 'none';
   if(!f.checkValidity()){
     f.reportValidity();
     return;
@@ -139,7 +133,7 @@ f.addEventListener('submit', e => {
   }
   const btn = $('go'); btn.disabled = true; btn.textContent = "Submitting…";
   fetch(SCRIPT_URL, {method:'POST', mode:'no-cors', body:new URLSearchParams(new FormData(f))})
-    .then(() => { $('ok').style.display = 'block'; f.reset(); $('t').textContent = $('b').textContent = $('c').textContent = "₹ –"; })
+    .then(() => { window.location.href = 'thankyou.html?name=' + encodeURIComponent(f.elements['name'].value.trim()); })
     .catch(() => { $('er').textContent = "Could not submit. Check your internet and try again."; $('er').style.display = 'block'; })
     .finally(() => { btn.disabled = false; btn.textContent = "Submit Registration ➜"; });
 });
